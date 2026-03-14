@@ -1,10 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase/config";
+import { 
+  Clock, 
+  CheckCircle2, 
+  XCircle, 
+  Calendar, 
+  MapPin, 
+  ExternalLink, 
+  Maximize2, 
+  X,
+  ClipboardList,
+  Plus,
+  Coins,
+  History as HistoryIcon
+} from "lucide-react";
 
 interface Report {
   id: string;
@@ -45,7 +59,7 @@ export default function MyReportsPage() {
 
     const unsubscribe = onSnapshot(q, (snap) => {
       const data = snap.docs
-        .map((doc) => ({ id: doc.id, ...doc.data() } as Report))
+        .map((d) => ({ id: d.id, ...d.data() } as Report))
         .sort((a, b) => {
           const timeA = a.submitted_at?.toMillis?.() || 0;
           const timeB = b.submitted_at?.toMillis?.() || 0;
@@ -56,104 +70,160 @@ export default function MyReportsPage() {
     });
 
     return () => unsubscribe();
-  }, [user, authLoading, router]);
+  }, [user, userData, authLoading, router]);
+
+  const stats = useMemo(() => {
+    return {
+      total: reports.length,
+      approved: reports.filter((r) => r.status === "approved").length,
+      pending: reports.filter((r) => r.status === "pending").length,
+      points: reports.filter((r) => r.status === "approved").length * 10,
+    };
+  }, [reports]);
 
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-primary-500/20 border-t-primary-500 rounded-full animate-spin" />
       </div>
     );
   }
 
-  const statusIcon = (status: string) => {
-    switch (status) {
-      case "approved": return "✅";
-      case "rejected": return "❌";
-      default: return "⏳";
-    }
-  };
-
   return (
-    <div className="min-h-screen py-8 px-4 relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-20 w-[400px] h-[400px] bg-accent-500/5 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative max-w-4xl mx-auto">
-        {/* Header with stats */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+    <div className="min-h-screen pt-28 pb-12 px-4 relative overflow-hidden bg-civic-bg">
+      <div className="mesh-bg" />
+      
+      <div className="relative max-w-6xl mx-auto animate-fade-in">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <h1 className="text-3xl font-bold mb-1">My Reports</h1>
-            <p className="text-gray-400 text-sm">Track the status of your submitted reports</p>
+            <h1 className="text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent italic">
+              My Reports
+            </h1>
+            <p className="text-gray-400 text-lg font-medium">Track your cleanup reports and rewards.</p>
           </div>
-          <div className="flex gap-3">
-            <div className="glass-card px-4 py-2 text-center">
-              <p className="text-2xl font-bold text-primary-400">{userData?.reports_submitted || 0}</p>
-              <p className="text-xs text-gray-400">Submitted</p>
+          <button 
+            onClick={() => router.push("/reports/submit")}
+            className="btn-primary group h-12 px-8 flex items-center gap-2 self-start md:self-auto"
+          >
+            <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" />
+            <span>New Report</span>
+          </button>
+        </div>
+
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          {[
+            { label: "Total Reports", value: stats.total, icon: ClipboardList, color: "gray" },
+            { label: "Eco Rewards", value: `${stats.points} pts`, icon: Coins, color: "primary" },
+            { label: "Approved", value: stats.approved, icon: CheckCircle2, color: "emerald" },
+            { label: "Pending", value: stats.pending, icon: Clock, color: "amber" },
+          ].map((stat, i) => (
+            <div key={i} className="glass-card p-6 bg-white/[0.02]">
+              <div className="flex items-center gap-3 mb-3">
+                <div className={`p-2 rounded-lg bg-${stat.color}-500/10 border border-${stat.color}-500/20`}>
+                  <stat.icon className={`w-4 h-4 text-${stat.color === 'gray' ? 'gray-400' : stat.color + '-400'}`} />
+                </div>
+                <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest leading-none">{stat.label}</p>
+              </div>
+              <p className="text-3xl font-bold bg-gradient-to-br from-white to-gray-400 bg-clip-text text-transparent">{stat.value}</p>
             </div>
-            <div className="glass-card px-4 py-2 text-center">
-              <p className="text-2xl font-bold text-emerald-400">{userData?.reports_approved || 0}</p>
-              <p className="text-xs text-gray-400">Approved</p>
-            </div>
-            <div className="glass-card px-4 py-2 text-center">
-              <p className="text-2xl font-bold text-amber-400">{userData?.reward_points || 0}</p>
-              <p className="text-xs text-gray-400">Points</p>
-            </div>
-          </div>
+          ))}
         </div>
 
         {reports.length === 0 ? (
-          <div className="glass-card p-12 text-center">
-            <div className="text-5xl mb-4">📋</div>
-            <h3 className="text-xl font-semibold mb-2">No Reports Yet</h3>
-            <p className="text-gray-400 mb-6">Start by submitting your first littering report.</p>
-            <button onClick={() => router.push("/reports/submit")} className="btn-primary">
-              Submit a Report
+          <div className="glass-card p-20 text-center animate-slide-up bg-white/[0.01]">
+            <div className="w-20 h-20 bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6">
+              <HistoryIcon className="w-10 h-10 text-gray-600" />
+            </div>
+            <h3 className="text-2xl font-bold mb-3 text-white">No Reports Found</h3>
+            <p className="text-gray-500 mb-8 max-w-sm mx-auto font-medium">
+              You haven't submitted any reports yet. Help keep your city clean to start earning.
+            </p>
+            <button onClick={() => router.push("/reports/submit")} className="btn-secondary">
+              File Your First Report
             </button>
           </div>
         ) : (
-          <div className="grid gap-4">
+          <div className="grid gap-6">
             {reports.map((report) => (
-              <div key={report.id} className="glass-card p-5 hover:bg-white/[0.07] transition-all duration-300">
-                <div className="flex flex-col sm:flex-row gap-5">
-                  {/* Image */}
-                  <div
-                    className="w-full sm:w-32 h-32 rounded-xl overflow-hidden cursor-pointer flex-shrink-0 border border-white/10"
+              <div key={report.id} className="glass-card glass-card-hover overflow-hidden animate-slide-up group">
+                <div className="flex flex-col lg:flex-row">
+                  {/* Image Part */}
+                  <div 
+                    className="w-full lg:w-72 h-64 lg:h-auto flex-shrink-0 cursor-pointer relative overflow-hidden bg-black/50"
                     onClick={() => setPreviewImage(report.image_base64)}
                   >
-                    <img
-                      src={report.image_base64}
-                      alt="Report evidence"
-                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                    <img 
+                      src={report.image_base64} 
+                      alt="Evidence photo" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                     />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
+                        <Maximize2 className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Details */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-3 mb-2">
+                  {/* Info Part */}
+                  <div className="flex-1 p-8">
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                       <div className="flex items-center gap-2">
-                        <span className="text-lg">{statusIcon(report.status)}</span>
-                        <span className={
-                          report.status === "approved" ? "status-approved" :
-                          report.status === "rejected" ? "status-rejected" : "status-pending"
-                        }>
-                          {report.status}
-                        </span>
+                        {report.status === "approved" ? (
+                          <div className="status-approved">
+                            <CheckCircle2 className="w-3 h-3 mr-1.5" />
+                            Approved
+                          </div>
+                        ) : report.status === "rejected" ? (
+                          <div className="status-rejected">
+                            <XCircle className="w-3 h-3 mr-1.5" />
+                            Rejected
+                          </div>
+                        ) : (
+                          <div className="status-pending">
+                            <Clock className="w-3 h-3 mr-1.5" />
+                            Pending Review
+                          </div>
+                        )}
+                        {report.reward_given && (
+                          <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 text-xs font-bold border border-primary-500/20">
+                            <Coins className="w-3 h-3" />
+                            +10 pts
+                          </span>
+                        )}
                       </div>
-                      {report.reward_given && (
-                        <span className="text-xs text-primary-400 font-semibold bg-primary-500/10 px-2 py-1 rounded-full">
-                          +10 pts
-                        </span>
-                      )}
+                      <div className="flex items-center gap-2 text-gray-500 text-xs font-bold">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {report.submitted_at?.toDate?.()?.toLocaleDateString() || "—"}
+                      </div>
                     </div>
-                    {report.description && (
-                      <p className="text-gray-300 text-sm mb-2 line-clamp-2">{report.description}</p>
-                    )}
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
-                      <span>📍 {report.municipality || "Unknown"}</span>
-                      <span>📅 {report.submitted_at?.toDate?.()?.toLocaleDateString() || "—"}</span>
-                      <span>🌐 {report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}</span>
+
+                    <div className="grid md:grid-cols-2 gap-8 mb-8">
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-2 text-gray-400">
+                          <MapPin className="w-4 h-4 text-accent-400" />
+                          <span className="text-sm font-bold tracking-tight">{report.municipality || "Verification Pending"}</span>
+                        </div>
+                        {report.description && (
+                          <p className="text-gray-300 text-sm font-medium leading-relaxed italic p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                            "{report.description}"
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5 font-mono text-[11px] text-gray-500">
+                          <span>Latitude: {report.latitude.toFixed(4)}</span>
+                          <span>Longitude: {report.longitude.toFixed(4)}</span>
+                        </div>
+                        <a 
+                          href={`https://www.openstreetmap.org/?mlat=${report.latitude}&mlon=${report.longitude}#map=17/${report.latitude}/${report.longitude}`}
+                          target="_blank" rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-accent-400 hover:bg-accent-500/10 hover:border-accent-500/30 transition-all active:scale-[0.98]"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                          View on Map
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -163,21 +233,23 @@ export default function MyReportsPage() {
         )}
       </div>
 
-      {/* Image Preview Modal */}
+      {/* Modern Modal Overlay */}
       {previewImage && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+        <div 
+          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in" 
           onClick={() => setPreviewImage(null)}
         >
-          <div className="relative max-w-3xl max-h-[80vh]">
-            <img src={previewImage} alt="Full preview" className="max-w-full max-h-[80vh] rounded-2xl object-contain" />
-            <button
-              onClick={() => setPreviewImage(null)}
-              className="absolute -top-3 -right-3 w-10 h-10 bg-white/10 backdrop-blur-xl rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
+          <div className="relative max-w-5xl max-h-[90vh] animate-slide-up">
+            <img 
+              src={previewImage} 
+              alt="Evidence spatial view" 
+              className="max-w-full max-h-[85vh] rounded-3xl object-contain border border-white/10 shadow-huge" 
+            />
+            <button 
+              onClick={() => setPreviewImage(null)} 
+              className="absolute -top-4 -right-4 w-12 h-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all shadow-xl"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="w-6 h-6" />
             </button>
           </div>
         </div>

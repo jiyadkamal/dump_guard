@@ -1,86 +1,128 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --background: #0a0c10;
+  --foreground: #f8fafc;
+  --card: rgba(17, 25, 40, 0.75);
+  --card-border: rgba(255, 255, 255, 0.125);
+}
+
 @layer base {
   body {
-    @apply bg-civic-darker text-gray-100 font-sans antialiased;
+    background-color: theme('colors.civic.bg');
+    color: theme('colors.civic.foreground');
+    @apply antialiased selection:bg-primary-500/30 selection:text-white;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: theme('fontFamily.civic-display');
+    @apply tracking-tight;
   }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+    background-color: theme('colors.civic.card');
+    @apply backdrop-blur-xl rounded-3xl transition-all duration-300;
+    border: 1px solid theme('colors.civic.border');
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-card:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: theme('boxShadow.glass-lg');
+    transform: translateY(-4px);
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700
-           text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300
-           shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 hover:-translate-y-0.5
-           active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+    @apply px-6 py-3 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 
+           text-white font-semibold shadow-lg shadow-primary-500/20 
+           hover:shadow-primary-500/40 hover:scale-[1.02] active:scale-[0.98] 
+           transition-all disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-secondary {
-    @apply bg-white/10 hover:bg-white/20 text-white font-medium px-6 py-3 rounded-xl
-           transition-all duration-300 border border-white/10 hover:border-white/20;
+    @apply px-6 py-3 rounded-2xl bg-white/5 border border-white/10 
+           text-white font-semibold backdrop-blur-md
+           hover:bg-white/10 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] 
+           transition-all disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-danger {
-    @apply bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700
-           text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300
-           shadow-lg shadow-red-500/25 hover:shadow-red-500/40;
+    @apply px-6 py-3 rounded-2xl bg-gradient-to-br from-red-500 to-red-600 
+           text-white font-semibold shadow-lg shadow-red-500/20 
+           hover:shadow-red-500/40 hover:scale-[1.02] active:scale-[0.98] 
+           transition-all disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .input-field {
-    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3
-           text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2
-           focus:ring-primary-500/50 focus:border-primary-500/50 transition-all duration-300;
-  }
-
-  .status-badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+    @apply w-full px-5 py-4 bg-white/5 border border-white/10 rounded-2xl 
+           text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 
+           focus:ring-primary-500/50 focus:border-primary-500/50 transition-all;
   }
 
   .status-pending {
-    @apply status-badge bg-amber-500/20 text-amber-400 border border-amber-500/30;
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/20;
   }
 
   .status-approved {
-    @apply status-badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20;
   }
 
   .status-rejected {
-    @apply status-badge bg-red-500/20 text-red-400 border border-red-500/30;
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24;
+  }
+
+  .mesh-bg {
+    @apply absolute inset-0 -z-10 opacity-50;
+    background-image: theme('backgroundImage.mesh-gradient');
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
   }
 }
 
-/* Leaflet map overrides */
-.leaflet-container {
-  @apply rounded-xl;
-  z-index: 1;
-}
-
-/* Custom scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  @apply bg-transparent;
-}
-::-webkit-scrollbar-thumb {
-  @apply bg-white/20 rounded-full;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-white/30;
+  width: 10px;
 }
 
-/* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+::-webkit-scrollbar-track {
+  background-color: theme('colors.civic.darker');
 }
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full border-4 hover:bg-white/20 transition-colors;
+  border-color: theme('colors.civic.darker');
+}
+
+/* Leaflet Map Overrides */
+.leaflet-container {
+  @apply rounded-3xl border border-white/10;
+  background-color: #f8fafc !important;
+  /* Removed dark mode filter to make map light colored */
+}
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  @apply !text-gray-900 !border-gray-200 backdrop-blur-xl;
+  background-color: rgba(255, 255, 255, 0.9) !important;
 }

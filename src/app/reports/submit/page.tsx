@@ -8,6 +8,17 @@ import { getCurrentPosition, reverseGeocode } from "@/lib/utils/geocoding";
 import { collection, addDoc, doc, updateDoc, increment, Timestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase/config";
 import LocationPicker from "@/components/map/LocationPicker";
+import { 
+  Camera, 
+  MapPin, 
+  Map as MapIcon, 
+  FileText, 
+  Send, 
+  CheckCircle2, 
+  AlertCircle,
+  X,
+  Navigation
+} from "lucide-react";
 
 export default function SubmitReportPage() {
   const { user, userData, loading: authLoading } = useAuth();
@@ -99,7 +110,6 @@ export default function SubmitReportPage() {
         reward_given: false,
       });
 
-      // Increment reports_submitted
       const userRef = doc(db, "users", user.uid);
       await updateDoc(userRef, {
         reports_submitted: increment(1),
@@ -116,30 +126,36 @@ export default function SubmitReportPage() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-primary-500/20 border-t-primary-500 rounded-full animate-spin" />
       </div>
     );
   }
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="glass-card p-10 text-center max-w-md animate-fade-in">
-          <div className="w-20 h-20 bg-primary-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+      <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-civic-bg">
+        <div className="mesh-bg opacity-30" />
+        
+        <div className="glass-card p-12 text-center max-w-lg animate-fade-in shadow-glass-lg relative z-10">
+          <div className="w-24 h-24 bg-primary-500/10 rounded-3xl flex items-center justify-center mx-auto mb-8 border border-primary-500/20 shadow-xl shadow-primary-500/10">
+            <CheckCircle2 className="w-12 h-12 text-primary-400" />
           </div>
-          <h2 className="text-2xl font-bold mb-3">Report Submitted!</h2>
-          <p className="text-gray-400 mb-6">
-            Your report has been submitted for verification. You'll earn 10 points once approved.
+          <h2 className="text-3xl font-bold mb-4 tracking-tight">Report Sent!</h2>
+          <p className="text-gray-400 mb-10 text-lg">
+            We are now checking your report. You will get <span className="text-primary-400 font-bold">10 points</span> once approved.
           </p>
-          <div className="flex gap-4 justify-center">
-            <button onClick={() => { setSuccess(false); setImageFile(null); setImagePreview(""); setDescription(""); }} className="btn-secondary">
-              Submit Another
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button 
+              onClick={() => { setSuccess(false); setImageFile(null); setImagePreview(""); setDescription(""); }} 
+              className="btn-secondary px-8"
+            >
+              New Submission
             </button>
-            <button onClick={() => router.push("/reports")} className="btn-primary">
-              My Reports
+            <button 
+              onClick={() => router.push("/reports")} 
+              className="btn-primary px-8"
+            >
+              View My Reports
             </button>
           </div>
         </div>
@@ -148,132 +164,161 @@ export default function SubmitReportPage() {
   }
 
   return (
-    <div className="min-h-screen py-8 px-4 relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-20 w-[400px] h-[400px] bg-primary-500/5 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative max-w-2xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Report Littering</h1>
-          <p className="text-gray-400">Upload evidence and mark the location. Help keep your city clean.</p>
+    <div className="min-h-screen pt-28 pb-12 px-4 relative overflow-hidden bg-civic-bg">
+      <div className="mesh-bg" />
+      
+      <div className="relative max-w-3xl mx-auto animate-fade-in">
+        <div className="mb-10 text-center sm:text-left">
+          <h1 className="text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+            New Report
+          </h1>
+          <p className="text-gray-400 text-lg font-medium">Report litter near you and help your community.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Image Upload */}
-          <div className="glass-card p-6">
-            <label className="block text-sm font-semibold text-gray-200 mb-3">📸 Photo Evidence</label>
-            <div className="relative">
+        <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Evidence Card */}
+          <div className="glass-card p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 rounded-lg bg-primary-500/10 border border-primary-500/20">
+                <Camera className="w-5 h-5 text-primary-400" />
+              </div>
+              <h2 className="text-lg font-bold">Step 1: Photo</h2>
+            </div>
+
+            <div className="relative group">
               {imagePreview ? (
-                <div className="relative group">
+                <div className="relative rounded-2xl overflow-hidden border border-white/10 group shadow-glass-md">
                   <img
                     src={imagePreview}
                     alt="Preview"
-                    className="w-full h-64 object-cover rounded-xl border border-white/10"
+                    className="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <button
-                    type="button"
-                    onClick={() => { setImageFile(null); setImagePreview(""); }}
-                    className="absolute top-3 right-3 w-8 h-8 bg-red-500/80 hover:bg-red-500 rounded-lg flex items-center justify-center transition-colors opacity-0 group-hover:opacity-100"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <button
+                      type="button"
+                      onClick={() => { setImageFile(null); setImagePreview(""); }}
+                      className="p-4 bg-red-500/90 text-white rounded-full hover:bg-red-500 active:scale-95 transition-all shadow-xl"
+                    >
+                      <X className="w-6 h-6" />
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-white/10 rounded-xl cursor-pointer hover:border-primary-500/50 hover:bg-white/5 transition-all">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-gray-500 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                  <span className="text-sm text-gray-400">Click to upload photo (max 2MB)</span>
-                  <span className="text-xs text-gray-500 mt-1">JPEG, PNG, or WebP</span>
+                <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-white/10 rounded-2xl cursor-pointer hover:border-primary-500/50 hover:bg-white/5 transition-all group/upload shadow-glass-sm translate-z-0">
+                  <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-4 group-hover/upload:scale-110 group-hover/upload:bg-primary-500/10 transition-all">
+                    <Camera className="w-8 h-8 text-gray-500 group-hover/upload:text-primary-400" />
+                  </div>
+                  <span className="text-sm font-bold text-gray-400">Click to upload photo</span>
+                  <span className="text-xs text-gray-500 mt-2 font-medium">JPEG, PNG or WebP (Max 2MB)</span>
                   <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
                 </label>
               )}
             </div>
           </div>
 
-          {/* Location */}
-          <div className="glass-card p-6">
-            <div className="flex items-center justify-between mb-3">
-              <label className="text-sm font-semibold text-gray-200">📍 Location</label>
+          {/* Location Card */}
+          <div className="glass-card p-8">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-accent-500/10 border border-accent-500/20">
+                  <MapPin className="w-5 h-5 text-accent-400" />
+                </div>
+                <h2 className="text-lg font-bold">Step 2: Location</h2>
+              </div>
               <button
                 type="button"
                 onClick={handleGetLocation}
                 disabled={geoLoading}
-                className="text-sm text-primary-400 hover:text-primary-300 font-medium transition-colors flex items-center gap-1.5"
+                className="flex items-center gap-2 text-sm text-accent-400 hover:text-accent-300 font-bold transition-all px-4 py-2 rounded-xl border border-accent-500/20 hover:bg-accent-500/10"
               >
                 {geoLoading ? (
-                  <>
-                    <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-                    Detecting...
-                  </>
+                  <Navigation className="w-4 h-4 animate-spin" />
                 ) : (
-                  <>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                    Use My Location
-                  </>
+                  <Navigation className="w-4 h-4" />
                 )}
+                {geoLoading ? "Detecting..." : "Auto-Detect"}
               </button>
             </div>
 
-            <LocationPicker
-              latitude={latitude}
-              longitude={longitude}
-              onLocationChange={handleLocationChange}
-            />
+            <div className="overflow-hidden rounded-2xl border border-white/10 mb-6 shadow-glass-md">
+              <LocationPicker
+                latitude={latitude}
+                longitude={longitude}
+                onLocationChange={handleLocationChange}
+              />
+            </div>
 
             {locationDisplay && (
-              <div className="mt-3 p-3 rounded-lg bg-white/5 border border-white/10">
-                <p className="text-xs text-gray-400">{locationDisplay}</p>
-                <p className="text-xs text-primary-400 mt-1 font-medium">Municipality: {municipality}</p>
+              <div className="p-4 rounded-xl bg-accent-500/5 border border-accent-500/20 mb-6 animate-fade-in">
+                <div className="flex items-start gap-3">
+                  <MapIcon className="w-4 h-4 text-accent-400 mt-0.5" />
+                  <div>
+                    <p className="text-xs font-bold text-accent-400 uppercase tracking-widest mb-1">Area: {municipality}</p>
+                    <p className="text-sm text-gray-300 font-medium leading-relaxed">{locationDisplay}</p>
+                  </div>
+                </div>
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3 mt-3">
-              <div>
-                <label className="block text-xs text-gray-500 mb-1">Latitude</label>
-                <input type="number" step="any" value={latitude} onChange={(e) => setLatitude(parseFloat(e.target.value) || 0)} className="input-field text-sm" />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">Latitude</label>
+                <input 
+                  type="number" 
+                  step="any" 
+                  value={latitude} 
+                  onChange={(e) => setLatitude(parseFloat(e.target.value) || 0)} 
+                  className="input-field !py-3 text-sm font-mono" 
+                />
               </div>
-              <div>
-                <label className="block text-xs text-gray-500 mb-1">Longitude</label>
-                <input type="number" step="any" value={longitude} onChange={(e) => setLongitude(parseFloat(e.target.value) || 0)} className="input-field text-sm" />
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">Longitude</label>
+                <input 
+                  type="number" 
+                  step="any" 
+                  value={longitude} 
+                  onChange={(e) => setLongitude(parseFloat(e.target.value) || 0)} 
+                  className="input-field !py-3 text-sm font-mono" 
+                />
               </div>
             </div>
           </div>
 
-          {/* Description */}
-          <div className="glass-card p-6">
-            <label className="block text-sm font-semibold text-gray-200 mb-3">📝 Description (Optional)</label>
+          {/* Details Card */}
+          <div className="glass-card p-8 font-inter">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 rounded-lg bg-gray-400/10 border border-white/10">
+                <FileText className="w-5 h-5 text-gray-400" />
+              </div>
+              <h2 className="text-lg font-bold">Step 3: Details</h2>
+            </div>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe what you observed..."
-              rows={3}
-              className="input-field resize-none"
+              placeholder="Describe the observation (e.g., scale of litter, notable landmarks)..."
+              rows={4}
+              className="input-field resize-none text-[15px] font-medium leading-relaxed"
             />
           </div>
 
           {error && (
-            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
-              {error}
+            <div className="p-5 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center gap-3 animate-fade-in shadow-lg">
+              <AlertCircle className="w-6 h-6 shrink-0" />
+              <p className="text-sm font-bold">{error}</p>
             </div>
           )}
 
           <button
             type="submit"
             disabled={loading || !imageFile}
-            className="btn-primary w-full text-lg py-4"
+            className="btn-primary w-full h-16 text-lg flex items-center justify-center gap-3 active:scale-95 hover:shadow-glass-lg"
           >
             {loading ? (
-              <span className="flex items-center justify-center gap-2">
-                <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-                Submitting Report...
-              </span>
+              <Navigation className="w-6 h-6 animate-spin" />
             ) : (
-              "Submit Report"
+              <Send className="w-6 h-6" />
             )}
+            <span className="font-bold">{loading ? "Sending..." : "Send Report"}</span>
           </button>
         </form>
       </div>
