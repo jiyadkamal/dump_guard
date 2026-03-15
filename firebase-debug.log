@@ -1,0 +1,27 @@
+[debug] [2026-03-15T09:51:09.032Z] ----------------------------------------------------------------------
+[debug] [2026-03-15T09:51:09.038Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\fathi\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore:rules
+[debug] [2026-03-15T09:51:09.038Z] CLI Version:   15.10.0
+[debug] [2026-03-15T09:51:09.038Z] Platform:      win32
+[debug] [2026-03-15T09:51:09.039Z] Node Version:  v24.12.0
+[debug] [2026-03-15T09:51:09.039Z] Time:          Sun Mar 15 2026 15:21:09 GMT+0530 (India Standard Time)
+[debug] [2026-03-15T09:51:09.039Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-03-15T09:51:12.017Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-03-15T09:51:12.018Z] > authorizing via signed-in user (nextjswork@gmail.com)
+[debug] [2026-03-15T09:51:12.018Z] [iam] checking project dumpguard for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-03-15T09:51:12.020Z] Checked if tokens are valid: true, expires at: 1773571851103
+[debug] [2026-03-15T09:51:12.021Z] Checked if tokens are valid: true, expires at: 1773571851103
+[debug] [2026-03-15T09:51:12.023Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/dumpguard:testIamPermissions [none]
+[debug] [2026-03-15T09:51:12.023Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/dumpguard:testIamPermissions  x-goog-user-project=dumpguard
+[debug] [2026-03-15T09:51:12.023Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/dumpguard:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-03-15T09:51:12.461Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/dumpguard:testIamPermissions 200
+[debug] [2026-03-15T09:51:12.461Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/dumpguard:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'dumpguard'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-03-15T09:51:12.470Z] Checked if tokens are valid: true, expires at: 1773571851103
+[debug] [2026-03-15T09:51:12.470Z] Checked if tokens are valid: true, expires at: 1773571851103
+[debug] [2026-03-15T09:51:12.470Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/dumpguard/databases/(default) [none]

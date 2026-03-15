@@ -125,7 +125,7 @@ export default function HomePage() {
 
             <p className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
               Join thousands of citizens making a real-world impact. Report local issues, 
-              get verified by authorities, and earn exclusive civic reward points.
+              get verified by authorities, and earn dollars for your contributions.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -195,7 +195,7 @@ export default function HomePage() {
               {
                 icon: Trophy,
                 title: "Earn Rewards",
-                desc: "Get points for every report that gets approved.",
+                desc: "Get $1.00 for every report that gets approved.",
                 color: "primary",
                 step: "Step 3"
               },
@@ -289,7 +289,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 bg-primary-500/10 rounded-xl flex items-center justify-center">
                   <ShieldCheck className="w-6 h-6 text-primary-500" />
                 </div>
-                <span className="text-2xl font-bold text-white tracking-tight">CleanWatch</span>
+                <span className="text-2xl font-bold text-white tracking-tight">DumpGuard</span>
               </div>
               
               <div className="flex gap-10">
@@ -300,7 +300,7 @@ export default function HomePage() {
               </div>
 
               <div className="text-sm text-gray-600 font-medium">
-                © 2026 CleanWatch. All rights reserved.
+                © 2026 DumpGuard. All rights reserved.
               </div>
             </div>
           </div>

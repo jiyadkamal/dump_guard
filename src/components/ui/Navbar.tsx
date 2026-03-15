@@ -12,7 +12,8 @@ import {
   Menu, 
   X, 
   Coins,
-  ShieldCheck
+  ShieldCheck,
+  Wallet
 } from "lucide-react";
 
 export default function Navbar() {
@@ -31,7 +32,7 @@ export default function Navbar() {
               <ShieldCheck className="w-6 h-6 text-white" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-white via-white to-gray-400 bg-clip-text text-transparent">
-              CleanWatch
+              DumpGuard
             </span>
           </Link>
 
@@ -62,6 +63,13 @@ export default function Navbar() {
                       <ClipboardList className="w-4 h-4" />
                       My Reports
                     </Link>
+                    <Link 
+                      href="/withdraw" 
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all text-sm font-medium"
+                    >
+                      <Wallet className="w-4 h-4" />
+                      Withdraw
+                    </Link>
                   </>
                 )}
               </>
@@ -85,7 +93,7 @@ export default function Navbar() {
                 {userData?.role !== "admin" && (
                   <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20">
                     <Coins className="w-4 h-4 text-primary-400" />
-                    <span className="text-sm font-bold text-primary-400">{userData?.reward_points || 0} pts</span>
+                    <span className="text-sm font-bold text-primary-400">${((userData?.reward_points || 0) / 10).toFixed(2)}</span>
                   </div>
                 )}
                 <button 
@@ -132,10 +140,14 @@ export default function Navbar() {
                         <ClipboardList className="w-5 h-5" />
                         My Reports
                       </Link>
+                      <Link href="/withdraw" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-gray-400 hover:text-white hover:bg-white/5 transition-all font-medium">
+                        <Wallet className="w-5 h-5" />
+                        Withdraw
+                      </Link>
                       <div className="mx-4 my-4 p-4 rounded-2xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Coins className="w-5 h-5 text-primary-400" />
-                          <span className="text-primary-400 font-bold">{userData?.reward_points || 0} pts</span>
+                          <span className="text-primary-400 font-bold">${((userData?.reward_points || 0) / 10).toFixed(2)}</span>
                         </div>
                       </div>
                     </>

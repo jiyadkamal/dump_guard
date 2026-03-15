@@ -48,6 +48,7 @@ interface Report {
   submitted_at: any;
   verified_at: any;
   municipality: string;
+  full_address: string;
   reward_given: boolean;
 }
 
@@ -267,7 +268,9 @@ export default function AdminDashboard() {
                         <div className="flex justify-between items-start mb-3">
                           <div>
                             <p className="text-xs font-bold text-white mb-0.5">{report.user_name}</p>
-                            <p className="text-[10px] text-gray-500 font-medium">{report.municipality || "Unknown"}</p>
+                            <p className="text-[10px] text-gray-500 font-medium line-clamp-1" title={report.full_address || report.municipality}>
+                              {report.full_address || report.municipality || "Unknown"}
+                            </p>
                           </div>
                         </div>
                         <p className="text-[11px] text-gray-400 italic line-clamp-2">"{report.description || "No description provided."}"</p>
@@ -285,7 +288,7 @@ export default function AdminDashboard() {
               { label: "Reports", value: allReports.length, icon: trendingUp, color: "primary" },
               { label: "Waiting", value: analytics.pending, icon: Clock, color: "amber" },
               { label: "Approved", value: analytics.approved, icon: CheckCircle2, color: "emerald" },
-              { label: "Rewards", value: `${analytics.totalRewards} pts`, icon: Gift, color: "accent" },
+              { label: "Total Payouts", value: `$${analytics.totalRewards / 10}`, icon: Gift, color: "accent" },
             ].map((stat, i) => (
               <div key={i} className="glass-card p-6 bg-white/[0.01] hover:bg-white/[0.03] transition-colors border-white/5">
                 <div className="flex items-center gap-3 mb-4">

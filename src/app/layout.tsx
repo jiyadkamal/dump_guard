@@ -4,9 +4,9 @@ import { AuthProvider } from "@/lib/hooks/useAuth";
 import Navbar from "@/components/ui/Navbar";
 
 export const metadata: Metadata = {
-  title: "CleanWatch - Report Littering, Earn Rewards",
+  title: "DumpGuard - Report Littering, Earn Rewards",
   description:
-    "CleanWatch is a civic reporting platform where citizens can report littering in public places. Submit evidence, get verified, and earn rewards for keeping your city clean.",
+    "DumpGuard is a civic reporting platform where citizens can report littering in public places. Submit evidence, get verified, and earn rewards for keeping your city clean.",
 };
 
 export default function RootLayout({

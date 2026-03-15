@@ -107,6 +107,7 @@ export default function SubmitReportPage() {
         submitted_at: Timestamp.now(),
         verified_at: null,
         municipality,
+        full_address: locationDisplay,
         reward_given: false,
       });
 
@@ -142,7 +143,7 @@ export default function SubmitReportPage() {
           </div>
           <h2 className="text-3xl font-bold mb-4 tracking-tight">Report Sent!</h2>
           <p className="text-gray-400 mb-10 text-lg">
-            We are now checking your report. You will get <span className="text-primary-400 font-bold">10 points</span> once approved.
+            We are now checking your report. You will get <span className="text-primary-400 font-bold">$1.00</span> once approved.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 

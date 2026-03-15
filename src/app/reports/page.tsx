@@ -114,7 +114,7 @@ export default function MyReportsPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           {[
             { label: "Total Reports", value: stats.total, icon: ClipboardList, color: "gray" },
-            { label: "Eco Rewards", value: `${stats.points} pts`, icon: Coins, color: "primary" },
+            { label: "Earnings", value: `$${(stats.points / 10).toFixed(2)}`, icon: Coins, color: "primary" },
             { label: "Approved", value: stats.approved, icon: CheckCircle2, color: "emerald" },
             { label: "Pending", value: stats.pending, icon: Clock, color: "amber" },
           ].map((stat, i) => (
@@ -188,7 +188,7 @@ export default function MyReportsPage() {
                         {report.reward_given && (
                           <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 text-xs font-bold border border-primary-500/20">
                             <Coins className="w-3 h-3" />
-                            +10 pts
+                            +$1.00
                           </span>
                         )}
                       </div>

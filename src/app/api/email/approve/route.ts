@@ -50,11 +50,11 @@ export async function POST(req: Request) {
     const mailOptions = {
       from: process.env.GMAIL_USER,
       to: 'niyaskn65@gmail.com',
-      subject: `CleanWatch — Report Approved: ${reportId}`,
+      subject: `DumpGuard — Report Approved: ${reportId}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
           <h2 style="color: #22c55e;">Report Verified & Approved!</h2>
-          <p>A new report has been successfully verified by the CleanWatch Terminal.</p>
+          <p>A new report has been successfully verified by the DumpGuard Terminal.</p>
           <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
           <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
             <p><strong>Reporter:</strong> ${reporterName} (${reporterEmail})</p>
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
           <div style="margin-top: 20px; text-align: center;">
             <img src="cid:evidenceImage" style="max-width: 100%; border-radius: 12px; border: 4px solid #f3f4f6;" alt="Evidence" />
           </div>` : ''}
-          <p style="margin-top: 20px; color: #6b7280; font-size: 12px;">This is an automated notification from the CleanWatch Civic Oversight System.</p>
+          <p style="margin-top: 20px; color: #6b7280; font-size: 12px;">This is an automated notification from the DumpGuard Civic Oversight System.</p>
         </div>
       `,
       attachments

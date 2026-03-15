@@ -73,7 +73,7 @@ export default function LoginPage() {
             <div className="w-12 h-12 bg-primary-500/10 rounded-2xl flex items-center justify-center border border-primary-500/20">
               <ShieldCheck className="w-7 h-7 text-primary-400" />
             </div>
-            <span className="text-3xl font-civic-display font-extrabold tracking-tight text-white italic">CleanWatch</span>
+            <span className="text-3xl font-civic-display font-extrabold tracking-tight text-white italic">DumpGuard</span>
           </div>
           
           <h2 className="text-6xl font-extrabold leading-tight tracking-tight mb-8 bg-gradient-to-br from-white to-gray-500 bg-clip-text text-transparent">
@@ -89,7 +89,7 @@ export default function LoginPage() {
           <div className="glass-card p-6 bg-white/[0.02]">
             <Trophy className="w-6 h-6 text-primary-400 mb-4" />
             <h4 className="text-white font-bold mb-1">Earn Credit</h4>
-            <p className="text-xs text-gray-500 font-medium">Contribute to earn points and climb the community board.</p>
+            <p className="text-xs text-gray-500 font-medium">Contribute to earn dollars and climb the community board.</p>
           </div>
           <div className="glass-card p-6 bg-white/[0.02]">
             <Leaf className="w-6 h-6 text-accent-400 mb-4" />
@@ -104,7 +104,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md space-y-8 animate-fade-in mb-24">
           <div className="text-center sm:text-left">
             <h3 className="text-3xl font-extrabold tracking-tight text-white mb-3 italic">
-              {isLogin ? "Welcome Back" : "Join CleanWatch"}
+              {isLogin ? "Welcome Back" : "Join DumpGuard"}
             </h3>
             <p className="text-gray-500 font-medium">
               {isLogin ? "Log in to start reporting." : "Create an account to help your community."}
@@ -213,7 +213,7 @@ export default function LoginPage() {
 
       {/* Footer link for mobile */}
       <div className="lg:hidden absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-black uppercase tracking-[0.3em] text-gray-700">
-        CleanWatch Protocol © 2026
+        DumpGuard Protocol © 2026
       </div>
     </div>
   );

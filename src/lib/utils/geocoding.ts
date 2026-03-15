@@ -18,16 +18,19 @@ export async function reverseGeocode(
 ): Promise<{ municipality: string; display: string }> {
   try {
     const res = await fetch(
-      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&accept-language=en`
     );
     const data = await res.json();
     const address = data.address || {};
+    // Extract the most specific location info for the "Area" tag
     const municipality =
+      address.road ||
+      address.suburb ||
+      address.neighbourhood ||
+      address.city_district ||
       address.city ||
       address.town ||
       address.village ||
-      address.county ||
-      address.state ||
       "Unknown";
     return {
       municipality,
